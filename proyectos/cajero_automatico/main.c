@@ -1,0 +1,147 @@
+#include <stdio.h>
+
+// Funciones
+void depositar(int *dinero);
+void retirar(int *dinero);
+
+int main()
+{
+    char aceptar;         // Variable de aceptacion
+    int total_dinero = 0; // Variable que contiene la cantidad de dinero
+
+    printf("---------Cajero Automatico-------------\n\n");
+
+    while (1)
+    {
+
+        printf("Desea ver el menu Si[s] - No[n]: ");
+        scanf(" %c", &aceptar);
+        if (aceptar == 's')
+        {
+            int opciones;
+            printf("Que operacion le gustaria realizar? \n");
+            printf("[1]Depositar\n");
+            printf("[2]Revisar Saldo\n");
+            printf("[3]Retirar\n");
+            printf("[4]Cancelar\n");
+            scanf("%d", &opciones);
+            switch (opciones)
+            {
+            case 1:
+                // Aqui ira la funcion para la operacion depositar.
+
+                depositar(&total_dinero);
+                printf("Tu saldo es: $%d\n\n", total_dinero);
+                break;
+            case 2:
+                // Aqui ira la funcion para la operacion Revisar saldo.
+                printf("Tu saldo actual es de: $%d\n\n", total_dinero);
+                break;
+            case 3:
+                // Aqui ira la funcion para la operacion Retirar dinero.
+                retirar(&total_dinero);
+                printf("Tu saldo es: $%d\n\n", total_dinero);
+                break;
+            default:
+                break;
+            }
+        }
+        else
+        {
+            break;
+        }
+    }
+
+    return 0;
+}
+
+void depositar(int *dinero)
+{
+    int cantidad;
+    while (1)
+    {
+        /* code */
+        printf("Anote la cantidad que quiere depositar: \n$");
+        int c = scanf("%d", &cantidad);
+        if (c == 1)
+        {
+            *dinero = *dinero + cantidad;
+            break;
+        }
+        else
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("Dato incorrecto.\n\n");
+        }
+    }
+}
+
+void retirar(int *dinero)
+{
+    int cantidad;
+    while (1)
+    {
+        printf("Anote la cantidad que quiere retirar: \n$");
+        int c = scanf("%d", &cantidad);
+        if (c == 1) // Si mi entrada c recibe el dato correcto, realiza el programa
+        {
+            *dinero = *dinero - cantidad;
+            if (*dinero < 0) // Si tenemos una cantidad menor a 0
+            {
+                char opcion;
+                int prestamo;
+                printf("No cuentas con dinero en tu cuenta \n\n");
+                printf("Deseas pedir un prestamo S[s] N[n]?: ");
+                scanf(" %c", &opcion);
+                if (opcion == 's')
+                {
+                    if (*dinero == -5000)
+                    {
+                        printf("No pudes pedir mas prestamos \n\n");
+                        break;
+                    }
+                    else
+                    {
+                        while (1)
+                        {
+                            /* code */
+                            printf("Anote los cantidad: \n$");
+                            int d = scanf("%d", &prestamo);
+                            if (d == 1)
+                            {
+                                *dinero = *dinero - prestamo;
+                            }
+                            else
+                            {
+                                while (getchar() != '\n')
+                                {
+                                }
+                                printf("Dato incorrecto.\n\n");
+                            }
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    *dinero = 0;
+                    break;
+                }
+            }
+            else
+            {
+                *dinero = *dinero - cantidad;
+                break;
+            }
+        }
+        else
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("Dato incorrecto. Introduce un una cantidad.\n\n");
+        }
+    }
+}
