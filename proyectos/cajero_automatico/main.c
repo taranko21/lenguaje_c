@@ -97,7 +97,7 @@ void retirar(int *dinero)
                 scanf(" %c", &opcion);
                 if (opcion == 's')
                 {
-                    if (*dinero == -5000)
+                    if (*dinero <= -5000)
                     {
                         printf("No pudes pedir mas prestamos \n\n");
                         break;
@@ -143,5 +143,6 @@ void retirar(int *dinero)
             }
             printf("Dato incorrecto. Introduce un una cantidad.\n\n");
         }
+        break;
     }
 }
