@@ -87,8 +87,9 @@ void retirar(int *dinero)
         int c = scanf("%d", &cantidad);
         if (c == 1) // Si mi entrada c recibe el dato correcto, realiza el programa
         {
-            *dinero = *dinero - cantidad;
-            if (*dinero < 0) // Si tenemos una cantidad menor a 0
+            int dinero2 = *dinero;
+            dinero2 = dinero2 - cantidad;
+            if (dinero2 < 0) // Si tenemos una cantidad menor a 0
             {
                 char opcion;
                 int prestamo;
@@ -97,7 +98,7 @@ void retirar(int *dinero)
                 scanf(" %c", &opcion);
                 if (opcion == 's')
                 {
-                    if (*dinero <= -5000)
+                    if (dinero2 > -5000)
                     {
                         printf("No pudes pedir mas prestamos \n\n");
                         break;
