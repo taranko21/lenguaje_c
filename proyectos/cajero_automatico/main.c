@@ -15,7 +15,13 @@ int main()
     {
 
         printf("Desea ver el menu Si[s] - No[n]: ");
-        scanf(" %c", &aceptar);
+        int a = scanf(" %c", &aceptar);
+
+        if (a != 1)
+        {
+            printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
+            continue;
+        }
         if (aceptar == 's')
         {
             int opciones;
@@ -46,13 +52,23 @@ int main()
                 break;
             }
         }
-        else
+        else if (aceptar == 'n')
         {
             break;
         }
-    }
+        else
+        {
+            printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
 
-    return 0;
+            while (getchar() != '\n')
+            {
+            }
+
+            continue;
+        }
+
+        return 0;
+    }
 }
 
 void depositar(int *dinero)
@@ -60,7 +76,6 @@ void depositar(int *dinero)
     int cantidad;
     while (1)
     {
-        /* code */
         printf("Anote la cantidad que quiere depositar: \n$");
         int c = scanf("%d", &cantidad);
         if (c == 1)
