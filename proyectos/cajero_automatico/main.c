@@ -71,6 +71,7 @@ int main()
     }
 }
 
+// funcion depositar dinero.
 void depositar(int *dinero)
 {
     int cantidad;
@@ -93,6 +94,7 @@ void depositar(int *dinero)
     }
 }
 
+// Funcion para retirar dinero.
 void retirar(int *dinero)
 {
     int cantidad;
