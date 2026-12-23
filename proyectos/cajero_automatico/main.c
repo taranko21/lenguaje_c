@@ -17,11 +17,14 @@ int main()
         printf("Desea ver el menu Si[s] - No[n]: ");
         int a = scanf(" %c", &aceptar);
 
+        // Si mi dato anotado es incorrecto.
         if (a != 1)
         {
             printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
             continue;
         }
+
+        // Condicion si el valor anotado es correcto.
         if (aceptar == 's')
         {
             int opciones;
@@ -30,21 +33,23 @@ int main()
             printf("[2]Revisar Saldo\n");
             printf("[3]Retirar\n");
             printf("[4]Cancelar\n");
-            scanf("%d", &opciones);
+            int o = scanf("%d", &opciones);
+
+            if (o != 1)
+            {
+                printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
+                continue;
+            }
             switch (opciones)
             {
             case 1:
-                // Aqui ira la funcion para la operacion depositar.
-
                 depositar(&total_dinero);
                 printf("Tu saldo es: $%d\n\n", total_dinero);
                 break;
             case 2:
-                // Aqui ira la funcion para la operacion Revisar saldo.
                 printf("Tu saldo actual es de: $%d\n\n", total_dinero);
                 break;
             case 3:
-                // Aqui ira la funcion para la operacion Retirar dinero.
                 retirar(&total_dinero);
                 printf("Tu saldo es: $%d\n\n", total_dinero);
                 break;
