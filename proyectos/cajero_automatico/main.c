@@ -21,6 +21,9 @@ int main()
         if (a != 1)
         {
             printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
+            while (getchar() != '\n')
+            {
+            }
             continue;
         }
 
@@ -37,7 +40,10 @@ int main()
 
             if (o != 1)
             {
-                printf("Dato incorrecto. Anote 's' o 'n'.\n\n");
+                printf("Dato incorrecto. Anote algun numero del menu.\n\n");
+                while (getchar() != '\n')
+                {
+                }
                 continue;
             }
             switch (opciones)
